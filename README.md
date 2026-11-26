@@ -1,62 +1,42 @@
 # Cadence
 
-A task management app for iOS and Android, built with React Native and Expo.
+Cadence is a recurring task tracker for iOS and Android that does not nag. It keeps the rhythm of recurring life quietly on your Home Screen.
 
-Track recurring and one-off tasks, see your cadence over time, and glance at what's due from a home screen widget.
+[App Store](https://apps.apple.com/app/id6754192837) · [Google Play](https://play.google.com/store/apps/details?id=dev.kadi.cadence) · [Website](https://cadence.kadi.dev)
 
-## Repo layout
+<p>
+  <img src="docs/widget.jpg" width="250" alt="Cadence home screen widget" />
+  <img src="docs/tasks.jpg" width="250" alt="Cadence task list" />
+  <img src="docs/stats.jpg" width="250" alt="Cadence stats screen" />
+</p>
 
-This is a Bun workspace monorepo:
+The source is shared to read and learn from. All rights reserved.
 
-- `apps/cadence` the iOS/Android app
-- `apps/marketing` the marketing site (Expo Router web export)
-- `packages/` reserved for shared code (currently empty)
+## Features
+
+- Recurring and one-off tasks, each with its own cadence
+- Home screen widgets on iOS and Android
+- Stats on how often you complete each task on time
+- Local-first storage, with optional sync through your own iCloud or Google Drive and JSON export
+- [Agentic CI](#agentic-ci): coding agents test pull requests and triage bugs on cloud simulators
 
 ## Tech stack
 
-- Expo SDK 55 with Expo Router (file-based routing)
-- React Native 0.83 and React 19
+- Expo SDK 58 with Expo Router, React Native 0.88 and React 19
 - TypeScript
 - [react-native-unistyles](https://www.unistyl.es/) for styling
-- [zustand](https://github.com/pmndrs/zustand) for state management
-- [@bacons/apple-targets](https://github.com/EvanBacon/expo-apple-targets) for the iOS widget
+- [zustand](https://github.com/pmndrs/zustand) for state
+- [expo-widgets](https://docs.expo.dev/versions/latest/sdk/widgets/) for the iOS widget
 - [react-native-android-widget](https://github.com/sAleksovski/react-native-android-widget) for the Android widget
 - Sentry for error reporting
 - Bun as the package manager
 
-## Getting started
+## Layout
 
-Install dependencies (from the repo root):
-
-```bash
-bun install
-```
-
-Start the cadence dev server:
-
-```bash
-bun run start
-```
-
-Run on a device or simulator:
-
-```bash
-bun run ios
-bun run android
-```
-
-Run the marketing site:
-
-```bash
-bun run marketing
-```
-
-Installing new packages: `cd` into the relevant workspace and use `npx expo install <package>` so versions stay aligned with the Expo SDK.
-
-## Project layout
+This is a Bun workspace monorepo.
 
 ```
-apps/cadence/
+apps/cadence/     iOS and Android app
 ├── src/
 │   ├── app/         Expo Router pages
 │   ├── screens/     Screen components rendered by app/ routes
@@ -64,27 +44,38 @@ apps/cadence/
 │   ├── contexts/    React context providers (theme, widget)
 │   ├── stores/      Zustand stores and reducers
 │   ├── lib/         App-wide helpers and shared types
-│   ├── utils/       Pure utilities (date handling, task status, etc.)
-│   └── widgets/     Android widget components
-└── targets/widget/  iOS widget (Swift, via @bacons/apple-targets)
-
-apps/marketing/
-├── app/         Expo Router web pages
-└── components/  Site components
+│   ├── utils/       Pure utilities (date handling, task status, stats)
+│   └── widgets/     Widget components (ios/ for expo-widgets, rest is Android)
+└── .eas/            Agentic CI workflows and agent prompts
+apps/marketing/   Marketing site (Expo Router web export)
 ```
 
-## Scripts (from the repo root)
+## Getting started
 
-- `bun run start` start the cadence Expo dev server
-- `bun run ios` build and run cadence on iOS
-- `bun run android` build and run cadence on Android
-- `bun run test` run cadence tests
-- `bun run lint` run ESLint on cadence
-- `bun run marketing` start the marketing site
-- `bun run marketing:build` export the marketing site for web
-- `bun run format` format the repo with Prettier
-- `bun run --cwd apps/cadence prewidget` regenerate the iOS widget target
+```bash
+bun install
+bun run start     # Expo dev server
+bun run ios       # build and run on iOS
+bun run android   # build and run on Android
+```
+
+Add packages with `npx expo install <package>` from inside the workspace, so versions stay aligned with the Expo SDK.
+
+## Scripts
+
+Run these from the repo root.
+
+- `bun run start`, `bun run ios`, `bun run android` run the cadence app
+- `bun run test` runs the cadence tests
+- `bun run lint` runs ESLint on cadence
+- `bun run marketing` starts the marketing site
+- `bun run marketing:build` exports the marketing site for web
+- `bun run format` formats the repo with Prettier
 
 ## Environment
 
-The cadence app reads `EXPO_PUBLIC_SENTRY_DSN` at build time. For local dev, put it in `apps/cadence/.env.local` (gitignored). For EAS Build, also set `SENTRY_AUTH_TOKEN` as a project secret so source maps can upload on release builds.
+The app reads `EXPO_PUBLIC_SENTRY_DSN` at build time. For local dev, put it in `apps/cadence/.env.local`, which git ignores. For EAS Build, also set `SENTRY_AUTH_TOKEN` as a project secret so release builds can upload source maps. Sentry is off in development builds.
+
+## Agentic CI
+
+`apps/cadence/.eas/` holds EAS workflows that run coding agents on cloud simulators. A label on a pull request starts an agent that tests the change on iOS or Android and comments with a verdict. Other workflows reproduce bug reports and turn labeled issues into pull requests. See [AGENTS.md](AGENTS.md) for details.
