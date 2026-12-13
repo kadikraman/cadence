@@ -206,6 +206,41 @@ export const formatDayPhrase = (
   return `${absolutePrefix}${formatShortDay(timestamp)}`;
 };
 
+export const formatDaysAgo = (
+  timestamp: number,
+  todayTs: number = getTodayTimestamp()
+): string => {
+  const diff = Math.round((todayTs - normalizeToMidnight(timestamp)) / MS_DAY);
+  if (diff <= 0) return 'Today';
+  if (diff === 1) return 'Yesterday';
+  if (diff < 60) return `${diff} days ago`;
+  if (diff < 365) return `${Math.round(diff / 30)} months ago`;
+  const years = Math.round(diff / 365);
+  return years === 1 ? '1 year ago' : `${years} years ago`;
+};
+
+export const formatDaysUntil = (dueIn: number): string => {
+  if (dueIn < -1) return `${-dueIn} days overdue`;
+  if (dueIn === -1) return '1 day overdue';
+  if (dueIn === 0) return 'Today';
+  if (dueIn === 1) return 'Tomorrow';
+  return `in ${dueIn} days`;
+};
+
+export const formatHistoryDay = (
+  timestamp: number,
+  todayTs: number = getTodayTimestamp()
+): string => {
+  const sameYear =
+    new Date(timestamp).getFullYear() === new Date(todayTs).getFullYear();
+  return new Date(timestamp).toLocaleString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: sameYear ? undefined : 'numeric',
+  });
+};
+
 export const formatCompletionDate = (timestamp: number): string => {
   const date = new Date(timestamp);
   return date.toLocaleString('en-US', {

@@ -6,9 +6,9 @@ import NativeButton from '../../components/ui/NativeButton';
 import { routes } from '../../lib/routes';
 import { getTint } from '../../utils/taskTints';
 import { getTodayTimestamp, relativeLabel } from '../../utils/taskUtils';
-import CycleDial from './CycleDial';
-import CyclesList from './CyclesList';
 import DetailHeader from './DetailHeader';
+import DueSummary from './DueSummary';
+import HistoryList from './HistoryList';
 import StatTrio from './StatTrio';
 import { useTaskDetail } from './useTaskDetail';
 
@@ -71,8 +71,12 @@ export default function TaskDetailBody({
         <DetailHeader task={task} />
 
         {cycle ? (
-          <View style={styles.dialWrap}>
-            <CycleDial cycle={cycle} accent={accent} />
+          <View style={styles.summary}>
+            <DueSummary
+              lastDone={history[0]?.completedAt}
+              cycle={cycle}
+              accent={accent}
+            />
           </View>
         ) : (
           <Text style={styles.archivedNote}>
@@ -83,10 +87,6 @@ export default function TaskDetailBody({
           </Text>
         )}
 
-        <View style={styles.trio}>
-          <StatTrio stats={stats} />
-        </View>
-
         <View style={styles.actionsRow}>
           {cycle ? (
             <>
@@ -94,6 +94,7 @@ export default function TaskDetailBody({
                 title="Mark done"
                 systemImage="checkmark"
                 color={theme.colors.success}
+                labelColor={theme.colors.onSuccess}
                 prominent
                 style={styles.grow}
                 onPress={markDoneNow}
@@ -119,14 +120,16 @@ export default function TaskDetailBody({
           {editButton}
         </View>
 
-        <CyclesList
+        <HistoryList
           task={task}
-          cycle={cycle}
           history={history}
-          accent={accent}
           onEditEntry={openEditDatePicker}
           onDeleteEntry={deleteCompletion}
         />
+
+        <View style={styles.trio}>
+          <StatTrio stats={stats} />
+        </View>
       </ScrollView>
 
       <DatePickerSheet
@@ -165,9 +168,8 @@ const styles = StyleSheet.create(theme => ({
   scroll: {
     paddingBottom: 40,
   },
-  dialWrap: {
-    alignItems: 'center',
-    paddingTop: 10,
+  summary: {
+    paddingTop: 20,
   },
   archivedNote: {
     fontSize: 15,
@@ -177,7 +179,7 @@ const styles = StyleSheet.create(theme => ({
     paddingBottom: 12,
   },
   trio: {
-    marginTop: 6,
+    marginTop: 24,
     marginHorizontal: 24,
   },
   actionsRow: {

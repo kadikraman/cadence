@@ -13,7 +13,7 @@ export default function StatTrio({ stats }: { stats: TaskStats }) {
     },
     { value: String(stats.streak), label: 'in a row', flame: true },
     { value: String(stats.total), label: 'done', flame: false },
-  ];
+  ].filter(it => !it.flame || stats.streak > 0);
 
   return (
     <View style={styles.row}>

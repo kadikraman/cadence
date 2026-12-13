@@ -17,6 +17,7 @@ interface NativeButtonProps {
   title: string;
   systemImage?: SFSymbol;
   color?: ColorValue;
+  labelColor?: ColorValue;
   prominent?: boolean;
   destructive?: boolean;
   iconOnly?: boolean;
@@ -30,6 +31,7 @@ export default function NativeButton({
   title,
   systemImage,
   color,
+  labelColor,
   prominent = false,
   destructive = false,
   iconOnly = false,
@@ -61,6 +63,7 @@ export default function NativeButton({
           modifiers={[
             ...(iconOnly ? [labelStyle('iconOnly')] : []),
             ...(color && !prominent ? [foregroundStyle(color)] : []),
+            ...(labelColor && prominent ? [foregroundStyle(labelColor)] : []),
             frame({ maxWidth: Infinity }),
           ]}
         />
