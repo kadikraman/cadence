@@ -1,6 +1,6 @@
 # Google Play listing
 
-Copied from the public Play Store page on 2026-12-16. The listing was last updated on 2026-11-02. Play Console is the source of truth: paste changes there by hand, then update this file.
+Copied from the public Play Store page on 2026-12-16, then edited for 1.0.5. The live listing was last updated on 2026-11-02. Play Console is the source of truth: paste changes there by hand, then update this file.
 
 - **App name:** Cadence
 - **Category:** Productivity
@@ -28,7 +28,7 @@ See it on your home screen. The widget is the whole point. One glance tells you 
 
 Make it yours. Forty colors, dozens of icons, one tap to pick. Give "water plants" a leaf. Give "rent day" red. Your widget ends up looking like you, not like a productivity app.
 
-See your rhythm. Cadence shows how often you get things done on time, with a lane for every task that marks each completion and each stretch it sat overdue. Open a task to see the current cycle as a dial, your streak, and its full history. Notice the patterns without obsessing over them. The gym tasks you always skip. The weekly ones you nail every Sunday.
+See your rhythm. Cadence shows how often you get things done on time, with a lane for every task that marks each completion and each stretch it sat overdue. Open a task to see when you last did it, when it's next due, your streak, and its full history. Notice the patterns without obsessing over them. The gym tasks you always skip. The weekly ones you nail every Sunday.
 
 Stop worrying. Start doing. No push spam. No daily summary emails. No reminders piling up in your notification shade. Cadence shows you the right task at the right time, in the one place you already look, and otherwise stays silent.
 
@@ -41,7 +41,13 @@ Cadence is for the stuff that comes back around. The gentle, unglamorous, every-
 • Recurring tasks that repeat from the day you finish, or on a fixed schedule
 • A home screen widget that shows what's due, with no notifications
 • An optional To do list for one-off jobs
-• Stats with a lane for every task, and a cycle dial and streak for each one
+• Stats with a lane for every task, and a streak for each one
 • Forty colors and dozens of icons
 • Optional Google Drive sync, off until you turn it on. Your tasks stay in your own Drive.
 • Export and import to back up or move your tasks
+
+## Release notes for 1.0.5
+
+• Task details now start with when you last did the task and when it's next due, then your on-time rate, streak and history.
+• "Rate on Google Play" in Settings now opens the Play Store page.
+• Fixes and improvements.
