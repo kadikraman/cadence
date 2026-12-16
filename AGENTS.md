@@ -206,6 +206,11 @@ Screen-specific rules:
 
 Reference implementations: `screens/Settings/`, `screens/TaskForm/`, `screens/Home/`.
 
+### Store listings
+
+- `apps/cadence/store/` and `apps/cadence/store.config.json` hold the App Store and Google Play listings: text and screenshots. `store/README.md` explains how to pull and push them.
+- When a change adds, removes or renames something a user sees, update the descriptions, the release notes and the screenshots in the same change, or say in the commit which ones are now out of date.
+
 ### Marketing site
 
 - Pages set their title and description with an exported `generateMetadata`, not `expo-router/head`. Since expo-router 58.0.28, static export drops `<Head>` tags, and `app/+html.tsx` must keep rendering the `useServerDocumentContext()` nodes or the pages ship without scripts or styles.
