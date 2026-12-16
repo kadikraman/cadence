@@ -161,8 +161,8 @@ export default function FeedbackScreen() {
         </FormGroup>
 
         <Text style={[styles.footerNote, { color: c.label3 }]}>
-          Your message is sent along with the app version ({version}) and
-          platform ({Platform.OS}) - nothing else.
+          Your message is sent along with the app version ({version}), platform
+          ({Platform.OS}), and device details.
         </Text>
       </KeyboardAwareScrollView>
     </View>

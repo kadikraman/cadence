@@ -129,8 +129,8 @@ export default function FeedbackScreen() {
           autoCapitalize="none"
         />
         <Text style={[styles.footerNote, { color: c.label3 }]}>
-          Sent with the app version ({version}) and platform ({Platform.OS}),
-          nothing else.
+          Sent with the app version ({version}), platform ({Platform.OS}), and
+          device details.
         </Text>
       </KeyboardAwareScrollView>
     </View>

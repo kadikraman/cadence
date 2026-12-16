@@ -7,9 +7,11 @@
 //
 // Therefore: bare event firings here act as aggregate counters, but the
 // per-event `attributes` map MUST NOT include cadence type/value, color,
-// glyph, completion timing, task counts, or settings values. Helpers in this
-// file are the only path that should call Observe.logEvent so the policy
-// can be reviewed in one place.
+// glyph, completion timing, task counts, or settings values. The one
+// exception is `feedbackSent`, which sends the message and optional email
+// the user writes on the Feedback screen. Helpers in this file are the only
+// path that should call Observe.logEvent or Observe.reportFeedback so the
+// policy can be reviewed in one place.
 
 import { Observe } from 'expo-observe';
 
@@ -86,10 +88,11 @@ export const logs = {
       attributes: { reason: errorReason(err) },
     }),
 
-  feedbackSendFailed: (kind: FeedbackKind, err: unknown) =>
-    Observe.logEvent('feedback.send_failed', {
-      severity: 'warn',
-      attributes: { kind, reason: errorReason(err) },
+  feedbackSent: (kind: FeedbackKind, message: string, email?: string) =>
+    Observe.reportFeedback({
+      id: 'feedback-screen',
+      message,
+      attributes: { kind, ...(email ? { contact_email: email } : null) },
     }),
 
   settingsRateFailed: (err: unknown) =>
