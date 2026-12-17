@@ -4,7 +4,7 @@ Bun workspace monorepo for the Cadence task management app, built with React Nat
 
 ## Workspaces
 
-- `apps/cadence` the iOS/Android app (Expo SDK 58, Expo Router, React Native 0.88)
+- `apps/cadence` the iOS/Android app (Expo SDK 59, Expo Router, React Native 0.89)
 - `apps/marketing` the marketing site (Expo Router for web)
 - `packages/` reserved for shared code (currently empty)
 
@@ -46,7 +46,8 @@ Install packages with `npx expo install <package>` from inside the relevant work
 ## Tech stack
 
 - TypeScript with strict typing
-- React 19, React Native 0.88, Expo SDK 58, Expo Router
+- React 19, React Native 0.89, Expo SDK 59, Expo Router
+- iOS builds with CocoaPods. Swift Package Manager (`ios.useCocoaPods: false`) waits for `react-native-unistyles` and `react-native-nitro-modules`, which mix Swift and Objective-C++ sources and ship no `Package.swift`. The other native dependencies support it.
 - `react-native-unistyles` for styling (not `StyleSheet.create`)
 - `expo-image` instead of `Image`
 - `zustand` for state; stores live in `apps/cadence/src/stores/`

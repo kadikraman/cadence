@@ -1,0 +1,22 @@
+diff --git a/android/src/main/java/com/reactnativeandroidwidget/RNWidgetConfigurationActivity.java b/android/src/main/java/com/reactnativeandroidwidget/RNWidgetConfigurationActivity.java
+index f639bd76b14f027264284221bd7672e7a76a0bda..2aee7289f2be0bfb4b42920b14dc9a24982eed69 100644
+--- a/android/src/main/java/com/reactnativeandroidwidget/RNWidgetConfigurationActivity.java
++++ b/android/src/main/java/com/reactnativeandroidwidget/RNWidgetConfigurationActivity.java
+@@ -7,7 +7,6 @@ import android.os.Bundle;
+ import com.facebook.react.ReactActivity;
+ import com.facebook.react.ReactActivityDelegate;
+ import com.facebook.react.bridge.Arguments;
+-import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint;
+ import com.facebook.react.defaults.DefaultReactActivityDelegate;
+ 
+ public class RNWidgetConfigurationActivity extends ReactActivity {
+@@ -40,8 +39,7 @@ public class RNWidgetConfigurationActivity extends ReactActivity {
+     protected ReactActivityDelegate createReactActivityDelegate() {
+         return new DefaultReactActivityDelegate(
+             this,
+-            getMainComponentName(),
+-            DefaultNewArchitectureEntryPoint.getFabricEnabled()) {
++            getMainComponentName()) {
+ 
+             @Override
+             protected Bundle getLaunchOptions() {
